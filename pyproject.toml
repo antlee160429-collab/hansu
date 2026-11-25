@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hansu"
+version = "0.3.0"
+description = "A structural image codec (HS2) with topology signatures and an image-similarity index"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Zhi & Heng" }]
+keywords = ["image", "compression", "codec", "arithmetic-coding", "palette", "topology"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Multimedia :: Graphics :: Graphics Conversion",
+]
+dependencies = ["numpy>=1.21", "pillow>=9.0"]
+
+[project.optional-dependencies]
+test = ["pytest>=7.0"]
+
+[project.scripts]
+hansu = "hansu.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/your-org/hansu"
+
+[tool.setuptools]
+packages = ["hansu"]
+
+[tool.setuptools.package-data]
+hansu = ["_hs_ac.c"]
+
+[tool.pytest.ini_options]
+markers = ["slow: long-running cross-backend checks"]
