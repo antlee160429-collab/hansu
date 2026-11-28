@@ -3,7 +3,7 @@ on: [push, pull_request]
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04  # 24.04/26.04 images no longer ship a 3.9 manifest entry
     strategy:
       matrix:
         python-version: ["3.9", "3.11", "3.12"]
