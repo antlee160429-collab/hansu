@@ -1,6 +1,22 @@
 # hansu
 
+![ci](https://github.com/antlee160429-collab/hansu/actions/workflows/ci.yml/badge.svg)
+
+> **Verify it, don't trust it.** [`docs/HS2-format.md`](docs/HS2-format.md) is a
+> complete bitstream specification — enough that a third party can implement a
+> decoder without reading this code. `hansu/standalone.py` *is* that third
+> party: written from the document alone, and CI asserts the two decoders agree
+> pixel for pixel on every test image.
+
 **A structural image codec — small files on graphics, screenshots and flat UI, plus a topology signature that other systems can query.**
+
+Thirty-second check:
+
+```bash
+pip install hansu
+python -c "import hansu,numpy as np; d,r=hansu.encode(np.zeros((64,64,3),np.uint8)); print(len(d),'bytes for a blank 64x64 RGB')"
+```
+ — small files on graphics, screenshots and flat UI, plus a topology signature that other systems can query.**
 
 `hansu` (珩速) is an HS2 codec: MED-style prediction with a 250-context binary
 arithmetic coder, a palette route for few-colour images, banded streams for

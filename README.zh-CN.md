@@ -1,5 +1,9 @@
 # hansu（珩速）
 
+![ci](https://github.com/antlee160429-collab/hansu/actions/workflows/ci.yml/badge.svg)
+
+> **能验，才可信。** [`docs/HS2-format.md`](docs/HS2-format.md) 是一份完整的码流规格——第三方不必读这份代码就能实现解码器。`hansu/standalone.py` 就是那个第三方：只照文档写成，CI 逐像素比对两个解码器的结果。
+
 **结构化图像编解码器**——在图形、截图、扁平 UI 上比 WebP 无损更小，并带一个可供外部系统查询的「拓扑签名」。
 
 ## 是什么
