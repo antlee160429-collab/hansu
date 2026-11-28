@@ -2,9 +2,11 @@ name: publish
 on:
   release:
     types: [published]
+  workflow_dispatch:      # 允许手动触发一次（首发用，之后靠 tag/Release）
 jobs:
   pypi:
     runs-on: ubuntu-22.04
+    environment: pypi        # 必须与 PyPI 上登记的 environment 一致
     permissions:
       id-token: write          # OIDC token for PyPI trusted publishing
     steps:
