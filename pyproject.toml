@@ -27,7 +27,7 @@ test = ["pytest>=7.0"]
 hansu = "hansu.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/your-org/hansu"
+Homepage = "https://github.com/antlee160429-collab/hansu"
 
 [tool.setuptools]
 packages = ["hansu"]
